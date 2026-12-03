@@ -12,13 +12,15 @@
 		"build:pdf": "marp -I slides/ -o dist/ --pdf --allow-local-files",
 		"build:pptx": "marp -I slides/ -o dist/ --pptx --allow-local-files",
 		"generate:index": "bun scripts/generate-index.js",
-		"lint": "markdownlint slides/**/*.md && biome check scripts/",
+		"lint": "bun check --no-script",
 		"lint:fix": "markdownlint --fix slides/**/*.md && oxlint --fix scripts/",
 		"lint:js": "oxlint scripts/",
 		"lint:js:fix": "oxlint --fix scripts/",
 		"format1": "oxfmt",
 		"lint1": "oxlint .",
-		"check": "oxlint . && oxfmt"
+		"check": "bun fmt && bun check --no-script",
+		"format": "bun fmt",
+		"lint-tsc": "tsc --noEmit"
 	},
 	"devDependencies": {
 		"@marp-team/marp-cli": "^4.5.1",
